@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelinlik Denemesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf8f4;
+  --card: #ffffff;
+  --blush: #f0ddd5;
+  --rose: #c9907a;
+  --deep-rose: #8b5a4a;
+  --gold: #c9a84c;
+  --gold-light: #f0dfa0;
+  --sage: #a0b098;
+  --text: #3a2820;
+  --text-mid: #7a5a50;
+  --text-dim: #b09088;
+  --border: #ede0d8;
+  --visited: #e8f0e0;
+  --visited-border: #a0b098;
+  --shadow: rgba(90,40,30,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: var(--text);
+  min-height: 100vh;
+  padding: 44px 20px 80px;
+  background-image:
+    radial-gradient(ellipse at 90% 5%, rgba(201,144,122,0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 5% 95%, rgba(201,168,76,0.07) 0%, transparent 50%);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.eyebrow {
+  font-size: 9px; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--rose); margin-bottom: 10px;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 6vw, 60px);
+  font-weight: 300; color: var(--deep-rose); line-height: 1.1;
+  margin-bottom: 6px;
+}
+header h1 em { font-style: italic; color: var(--gold); }
+.date-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--blush); border-radius: 30px;
+  padding: 5px 16px; margin-top: 12px;
+  font-size: 11px; color: var(--deep-rose); letter-spacing: 0.1em;
+}
+
+.progress-bar-wrap {
+  max-width: 400px; margin: 28px auto 0;
+  background: var(--blush); border-radius: 20px; height: 6px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold));
+  border-radius: 20px; transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-text {
+  text-align: center; font-size: 11px; color: var(--text-dim);
+  margin-top: 8px; letter-spacing: 0.08em;
+}
+
+/* BOUTIQUE CARDS */
+.boutiques { display: flex; flex-direction: column; gap: 20px; max-width: 680px; margin: 0 auto; }
+
+.boutique-card {
+  background: var(--card);
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  box-shadow: 0 2px 18px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.boutique-card:hover { transform: translateY(-2px); box-shadow: 0 6px 28px var(--shadow); }
+.boutique-card.visited {
+  border-color: var(--visited-border);
+  background: linear-gradient(135deg, #ffffff 60%, #f0f5ec 100%);
+}
+
+.card-header {
+  padding: 18px 22px 14px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.card-left { display: flex; align-items: flex-start; gap: 14px; }
+
+.number-badge {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600; color: var(--deep-rose);
+  flex-shrink: 0; margin-top: 2px;
+  transition: background 0.2s;
+}
+.boutique-card.visited .number-badge { background: var(--visited-border); color: white; }
+
+.card-info {}
+.boutique-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600; color: var(--text);
+  margin-bottom: 4px;
+}
+.boutique-addr {
+  font-size: 11px; color: var(--text-dim); letter-spacing: 0.04em;
+}
+
+.time-badge {
+  font-size: 13px; font-weight: 500;
+  color: var(--rose);
+  background: var(--blush); border-radius: 10px;
+  padding: 4px 12px; flex-shrink: 0; white-space: nowrap;
+}
+
+/* ACTIONS */
+.card-actions {
+  padding: 14px 22px;
+  display: flex; gap: 10px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: background 0.15s, transform 0.1s;
+}
+.btn:active { transform: scale(0.97); }
+.btn-map {
+  background: var(--blush); color: var(--deep-rose);
+}
+.btn-map:hover { background: #e8cfc5; }
+.btn-visited {
+  background: #edf4e8; color: var(--sage);
+  border: 1.5px solid var(--visited-border);
+  cursor: pointer;
+}
+.btn-visited:hover { background: #e0eeda; }
+.boutique-card.visited .btn-visited {
+  background: var(--sage); color: white; border-color: var(--sage);
+}
+
+/* NOTES */
+.card-notes { padding: 14px 22px; }
+.notes-label {
+  font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--text-dim); margin-bottom: 8px;
+}
+
+/* CHECKLIST */
+.checklist { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+
+.check-item { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; user-select: none; }
+.check-item input { display: none; }
+.checkmark {
+  flex-shrink: 0; width: 16px; height: 16px; border-radius: 4px;
+  border: 1.5px solid var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 2px; background: white;
+  transition: background 0.15s, border-color 0.15s;
+}
+.check-item input:checked ~ .checkmark { background: var(--rose); border-color: var(--rose); }
+.checkmark svg { display: none; width: 9px; height: 9px; }
+.check-item input:checked ~ .checkmark svg { display: block; }
+.check-item input:checked ~ .check-text {
+  color: var(--text-dim); text-decoration: line-through;
+  text-decoration-color: var(--blush);
+}
+.check-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.4; padding-top: 1px; }
+
+/* TEXTAREA */
+.notes-area {
+  width: 100%; background: #fdf6f2;
+  border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 300; padding: 10px 12px;
+  resize: vertical; min-height: 64px; outline: none;
+  transition: border-color 0.15s;
+}
+.notes-area:focus { border-color: var(--rose); }
+.notes-area::placeholder { color: var(--text-dim); }
+
+/* RATING */
+.rating-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.rating-label { font-size: 11px; color: var(--text-dim); }
+.stars { display: flex; gap: 4px; }
+.star {
+  font-size: 20px; cursor: pointer; transition: transform 0.1s;
+  color: var(--border); user-select: none;
+}
+.star:hover, .star.active { color: var(--gold); transform: scale(1.15); }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Gelinlik Denemesi</p>
+  <h1>Yarın için<br><em>Randevu Takibi</em></h1>
+  <div class="date-pill">📅 6 Butik · Tunalı Caddesi</div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <p class="progress-text" id="progressText">0 / 6 butik ziyaret edildi</p>
+</header>
+
+<div class="boutiques" id="boutiques"></div>
+
+<script>
+const CHECK_SVG = `<svg viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1.5,6 4.5,9 10.5,3"/></svg>`;
+const LS_KEY = 'gelinlik_v1';
+function load() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch(e) { return {}; } }
+function save(s) { try { localStorage.setItem(LS_KEY, JSON.stringify(s)); } catch(e) {} }
+let STATE = load();
+
+const BOUTIQUES = [
+  { id:'diva',     name:'Diva Gelinlik',     time:'11:00', addr:'Tunalı Cd. No:117',    map:'https://share.google/yBdYfXVfjmbdlMMfj' },
+  { id:'dantella', name:'Dantella Gelinlik',  time:'12:00', addr:'Tunalı No:100',        map:'https://share.google/ylVBIYZbPiujOlVIs' },
+  { id:'dremon',   name:'Dremon Gelinlik',    time:'13:00', addr:'Tunalı No:94/6',       map:'https://share.google/rtXCRoWcvhQdmlpWP' },
+  { id:'sheda',    name:'Sheda Gelinlik',     time:'14:15', addr:'Tunalı No:100/5',      map:'https://share.google/WV4nkWAnsLCPX5tZZ' },
+  { id:'ruyam',    name:'Rüyam Gelinlik',     time:'15:00', addr:'Tunalı No:92',         map:'https://share.google/gzux6aPhkObLiEH6b' },
+  { id:'janroz',   name:'Janroz Gelinlik',    time:'16:00', addr:'Tunalı No:77',         map:'https://share.google/YcG7lWRQK7Ezy2sdj' },
+];
+
+const CHECKLIST_ITEMS = [
+  'Genel ilk izlenim / atmosfer',
+  'Denediğim gelinlik(ler) not edildi',
+  'Fiyat bilgisi alındı',
+  'Fotoğraf çekildi',
+  'Bir sonraki adım soruldu (rezervasyon / tekrar deneme)',
+];
+
+function buildCard(b, idx) {
+  const checks = CHECKLIST_ITEMS.map((item, i) => {
+    const cid = `${b.id}_check_${i}`;
+    return `<label class="check-item">
+      <input type="checkbox" id="${cid}" onchange="onCheckChange('${cid}')">
+      <span class="checkmark">${CHECK_SVG}</span>
+      <span class="check-text">${item}</span>
+    </label>`;
+  }).join('');
+
+  const stars = [1,2,3,4,5].map(n =>
+    `<span class="star" id="${b.id}_star_${n}" onclick="setRating('${b.id}', ${n})">★</span>`
+  ).join('');
+
+  return `
+  <div class="boutique-card" id="card_${b.id}">
+    <div class="card-header">
+      <div class="card-left">
+        <div class="number-badge">${idx+1}</div>
+        <div class="card-info">
+          <div class="boutique-name">${b.name}</div>
+          <div class="boutique-addr">📍 ${b.addr}</div>
+        </div>
+      </div>
+      <div class="time-badge">🕐 ${b.time}</div>
+    </div>
+
+    <div class="card-actions">
+      <a class="btn btn-map" href="${b.map}" target="_blank">🗺 Konuma Git</a>
+      <button class="btn btn-visited" onclick="toggleVisited('${b.id}')">
+        <span id="vis_lbl_${b.id}">✓ Ziyaret Edildi</span>
+      </button>
+    </div>
+
+    <div class="card-notes">
+      <div class="rating-wrap">
+        <span class="rating-label">Beğeni:</span>
+        <div class="stars">${stars}</div>
+      </div>
+
+      <div class="notes-label">Notlarım</div>
+      <textarea class="notes-area" id="notes_${b.id}" placeholder="Gelinlik adı, fiyat, izlenimler..."
+        oninput="saveNotes('${b.id}', this.value)"></textarea>
+    </div>
+  </div>`;
+}
+
+document.getElementById('boutiques').innerHTML = BOUTIQUES.map((b,i) => buildCard(b,i)).join('');
+
+function toggleVisited(id) {
+  STATE[`visited_${id}`] = !STATE[`visited_${id}`];
+  save(STATE);
+  applyVisited(id);
+  updateProgress();
+}
+
+function applyVisited(id) {
+  const card = document.getElementById(`card_${id}`);
+  const lbl = document.getElementById(`vis_lbl_${id}`);
+  const v = STATE[`visited_${id}`];
+  if (v) { card.classList.add('visited'); if(lbl) lbl.textContent = '✓ Ziyaret Edildi'; }
+  else   { card.classList.remove('visited'); if(lbl) lbl.textContent = '✓ Ziyaret Edildi'; }
+}
+
+function onCheckChange(cid) {
+  STATE[cid] = document.getElementById(cid).checked;
+  save(STATE);
+}
+
+function saveNotes(id, val) {
+  STATE[`notes_${id}`] = val;
+  save(STATE);
+}
+
+function setRating(id, val) {
+  STATE[`rating_${id}`] = val;
+  save(STATE);
+  applyRating(id);
+}
+
+function applyRating(id) {
+  const r = STATE[`rating_${id}`] || 0;
+  for (let n = 1; n <= 5; n++) {
+    const s = document.getElementById(`${id}_star_${n}`);
+    if (s) s.classList.toggle('active', n <= r);
+  }
+}
+
+function updateProgress() {
+  const visited = BOUTIQUES.filter(b => STATE[`visited_${b.id}`]).length;
+  const pct = (visited / BOUTIQUES.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${visited} / ${BOUTIQUES.length} butik ziyaret edildi`;
+}
+
+// Restore state
+BOUTIQUES.forEach(b => {
+  applyVisited(b.id);
+  applyRating(b.id);
+  const notes = document.getElementById(`notes_${b.id}`);
+  if (notes && STATE[`notes_${b.id}`]) notes.value = STATE[`notes_${b.id}`];
+  CHECKLIST_ITEMS.forEach((_, i) => {
+    const cid = `${b.id}_check_${i}`;
+    const el = document.getElementById(cid);
+    if (el && STATE[cid]) el.checked = true;
+  });
+});
+updateProgress();
+</script>
+</body>
+</html>
